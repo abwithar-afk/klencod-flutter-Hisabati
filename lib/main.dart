@@ -2,12 +2,22 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  await Supabase.initialize(
+    url: 'sb_publishable_IkPQFJrx1gJRYDfaC7fPeQ_HqxOf7FM ',
+    anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlreXRhZWV4eGV2Y2FleGFmbnVzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4MDg3MzUsImV4cCI6MjExMTM4NDczNX0.zVrF3LyG60oex2KCldoMYuk3HQLojxZJ28xDoblvdNQ ',
+  );
+
   runApp(const HisabatiApp());
 }
-
+  runApp(const HisabatiApp());
+}
+  runApp(const HisabatiApp());
+}
 const _bg = Color(0xFFF4F6FA);
 const _navy = Color(0xFF172B4D);
 const _blue = Color(0xFF2864DC);
