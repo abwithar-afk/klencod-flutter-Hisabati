@@ -2,9 +2,16 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  await Supabase.initialize(
+    url: 'sb_publishable_IkPQFJrx1gJRYDfaC7fPeQ_HqxOf7FM',
+    anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlreXRhZWV4eGV2Y2FleGFmbnVzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4MDg3MzUsImV4cCI6MjExMTM4NDczNX0.zVrF3LyG60oex2KCldoMYuk3HQLojxZJ28xDoblvdNQ',
+  );
+
   runApp(const HisabatiApp());
 }
 
