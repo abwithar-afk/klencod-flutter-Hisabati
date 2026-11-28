@@ -48,8 +48,7 @@ class HisabatiApp extends StatelessWidget {
           fillColor: _bg,
           border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
         ),
-      ),
-      home: const HomePage(),
+      ),home: const AuthGate(),
     );
   }
 }
@@ -1008,6 +1007,166 @@ class _HomePageState extends State<HomePage> {
             style: const TextStyle(color: Colors.black54),
           ),
         ],
+      ),
+    );
+  }
+}
+class AuthGate extends StatelessWidget {
+  const AuthGate({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return StreamBuilder(
+      stream: Supabase.instance.client.auth.onAuthStateChange,
+      builder: (context, snapshot) {
+        final session =
+            Supabase.instance.client.auth.currentSession;
+
+        if (session != null) {
+          return const HomePage();
+        }
+
+        return const LoginPage();
+      },
+    );
+  }
+}
+
+class LoginPage extends StatefulWidget {
+  const LoginPage({super.key});
+
+  @override
+  State<LoginPage> createState() => _LoginPageState();
+}
+
+class _LoginPageState extends State<LoginPage> {
+  final email = TextEditingController();
+  final password = TextEditingController();
+  bool loading = false;
+  bool isLogin = true;
+
+  Future<void> submit() async {
+    if (email.text.trim().isEmpty || password.text.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('أدخل البريد الإلكتروني وكلمة المرور')),
+      );
+      return;
+    }
+
+    setState(() => loading = true);
+
+    try {
+      if (isLogin) {
+        await Supabase.instance.client.auth.signInWithPassword(
+          email: email.text.trim(),
+          password: password.text,
+        );
+      } else {
+        await Supabase.instance.client.auth.signUp(
+          email: email.text.trim(),
+          password: password.text,
+        );
+
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('تم إنشاء الحساب. تحقق من بريدك الإلكتروني إذا طُلب منك ذلك.'),
+            ),
+          );
+        }
+      }
+    } on AuthException catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(e.message)),
+        );
+      }
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('تعذر الاتصال. حاول مرة أخرى.')),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => loading = false);
+    }
+  }
+
+  @override
+  void dispose() {
+    email.dispose();
+    password.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Directionality(
+      textDirection: TextDirection.rtl,
+      child: Scaffold(
+        body: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const Icon(Icons.account_balance_wallet,
+                    size: 70, color: _blue),
+                const SizedBox(height: 16),
+                const Text(
+                  'حساباتي',
+                  style: TextStyle(
+                    fontSize: 28,
+                    fontWeight: FontWeight.bold,
+                    color: _navy,
+                  ),
+                ),
+                const SizedBox(height: 28),
+                TextField(
+                  controller: email,
+                  keyboardType: TextInputType.emailAddress,
+                  decoration: const InputDecoration(
+                    labelText: 'البريد الإلكتروني',
+                    prefixIcon: Icon(Icons.email_outlined),
+                  ),
+                ),
+                const SizedBox(height: 14),
+                TextField(
+                  controller: password,
+                  obscureText: true,
+                  decoration: const InputDecoration(
+                    labelText: 'كلمة المرور',
+                    prefixIcon: Icon(Icons.lock_outline),
+                  ),
+                ),
+                const SizedBox(height: 20),
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton(
+                    onPressed: loading ? null : submit,
+                    child: Text(
+                      loading
+                          ? 'يرجى الانتظار...'
+                          : isLogin
+                              ? 'تسجيل الدخول'
+                              : 'إنشاء حساب',
+                    ),
+                  ),
+                ),
+                TextButton(
+                  onPressed: loading
+                      ? null
+                      : () => setState(() => isLogin = !isLogin),
+                  child: Text(
+                    isLogin
+                        ? 'ليس لديك حساب؟ إنشاء حساب'
+                        : 'لديك حساب؟ تسجيل الدخول',
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }
