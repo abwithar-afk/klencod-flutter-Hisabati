@@ -8,7 +8,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   await Supabase.initialize(
-    url: 'https://ikytaeexxevcaexafnus.supabase.co/rest/v1/',
+    url: 'https://ikytaeexxevcaexafnus.supabase.co',
     anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlreXRhZWV4eGV2Y2FleGFmbnVzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4MDg3MzUsImV4cCI6MjExMTM4NDczNX0.zVrF3LyG60oex2KCldoMYuk3HQLojxZJ28xDoblvdNQ',
   );
 
