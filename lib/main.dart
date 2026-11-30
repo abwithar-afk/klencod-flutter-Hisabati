@@ -16,8 +16,6 @@ void main() async {
 }
   runApp(const HisabatiApp());
 }
-  runApp(const HisabatiApp());
-}
 const _bg = Color(0xFFF4F6FA);
 const _navy = Color(0xFF172B4D);
 const _blue = Color(0xFF2864DC);
